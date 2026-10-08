@@ -1,0 +1,42 @@
+---
+title: "AI Bubble? — Today's Boom vs the Dot-com Bubble"
+publishedAt: "2026-10-08"
+summary: "Today's AI boom measured against the dot-com bubble on valuation, speed, spending, concentration and leverage, with 150 years of market history, a backtested projection of when it could top out, and what could stop it."
+images:
+  - "https://opengraph.githubassets.com/1/noturbob/ai-bubble-vs-dotcom"
+team:
+  - name: "Bobby Anthene"
+    role: "Solo Developer"
+    avatar: "/images/avatar2.jpeg"
+    linkedIn: "https://linkedin.com/in/bobby-anthene"
+link: "https://ai-bubble-vs-dotcom.vercel.app"
+stack:
+  - name: "Python"
+    icon: "python"
+  - name: "pandas"
+    icon: "pandas"
+  - name: "SQL (DuckDB)"
+  - name: "Next.js"
+    icon: "nextjs"
+  - name: "TypeScript"
+    icon: "typescript"
+  - name: "GSAP"
+    icon: "gsap"
+  - name: "Tailwind CSS"
+    icon: "tailwind"
+---
+## Overview
+Everyone has an opinion on whether AI is a bubble. This project replaces the opinion with measurements: it puts today's market next to the dot-com boom on the yardsticks that defined 1999, asks what 150 years of history say usually follows, projects when the top would come if nothing changes, and tests that projection against the tops of 1929, 2000 and 2021.
+## Key Features
+- **Six public data sources**: Robert Shiller's market data, Yahoo Finance prices, SEC EDGAR filings, Federal Reserve rates, FINRA margin debt and World Bank GDP, all kept raw with checksums.
+- **Every measure in SQL**: 18 DuckDB queries, including window functions for drawdowns, ASOF joins to match prices to share counts, and percentile ranks for a bubble gauge.
+- **A projection, and a backtest of it**: four "clocks" put the top around September 2027, and the same method run before past tops shows it was early twice and late once.
+- **What could stop it**: four conditions for a slow deflation instead of a crash, scored against today's data.
+## Technologies Used
+- **Python, pandas and uv**: downloading, extraction and checks against known historical values.
+- **SQL (DuckDB)**: all the analysis, shown under each chart on the site.
+- **Next.js, GSAP, Lenis and Matter.js**: a scroll story with draggable data snapshots and physics-driven company pills.
+## Challenges and Learnings
+Predicting a date is easy; being honest about it is not. The backtest changed how the site talks about the projection: it now presents September 2027 as the middle of a wide range, not a prophecy.
+## Outcome
+Stocks are priced higher than in 98.9% of months since 1881, Big Tech now spends more on data centres than it earns in profit, and the boom is tracking the dot-com run almost month for month — but rates, the yield curve and real profits are what make it different from 2000.

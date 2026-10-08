@@ -1,0 +1,38 @@
+---
+title: "Flowbar — A Bar That Isn't There"
+publishedAt: "2026-09-24"
+summary: "A keyboard-summoned status bar for niri and Wayland: hidden until you ask for it, it slides down as your windows step aside, every panel is one key away, and one config file restyles it live."
+images:
+  - "https://opengraph.githubassets.com/1/noturbob/Flowbar"
+team:
+  - name: "Bobby Anthene"
+    role: "Solo Developer"
+    avatar: "/images/avatar2.jpeg"
+    linkedIn: "https://linkedin.com/in/bobby-anthene"
+link: "https://github.com/noturbob/Flowbar"
+stack:
+  - name: "Vala"
+  - name: "GTK 4"
+  - name: "Wayland layer-shell"
+    icon: "wayland"
+  - name: "Arch Linux"
+    icon: "archlinux"
+  - name: "Linux"
+    icon: "linux"
+---
+## Overview
+Most bars rent a strip of your screen forever to show you the time. Flowbar only shows up when you want something. Press Super + / and a bar slides down from the top, your windows step down to make room, and every panel is a single key away. Press it again and the screen is yours.
+## Key Features
+- **Out of the way**: hidden, it takes no pixels and polls nothing.
+- **One key, then one letter**: summon it, press a letter for a panel, Esc to back out; every chip is clickable too.
+- **Moves like niri**: it slides on niri's own spring, and windows step aside to make room.
+- **One file**: theme, layout, keys, icons and commands live in one config.ini, and saving it restyles the open bar on the spot. Six themes, and any shell command can become a module.
+- **Peek and open**: media keys can flash a single module in a small pill, and the bar can open straight into a panel, such as the app launcher.
+## Technologies Used
+- **Vala + GTK 4**: the bar and its panels.
+- **gtk4-layer-shell**: to sit above windows on Wayland.
+- **niri IPC, NetworkManager and bluez**: workspaces, Wi-Fi and Bluetooth modules.
+## Challenges and Learnings
+Making something feel instant when it's hidden most of the time: a background daemon warms up the renderer at login, so the very first summon is as fast as every other.
+## Outcome
+A status bar that gives the whole screen back to your windows until the moment you need it.

@@ -1,0 +1,33 @@
+---
+title: "Is AI a bubble? I measured it against 1999"
+subtitle: "Six data sources, eighteen SQL queries, and a prediction I had to backtest"
+summary: "Everyone has an opinion on the AI boom. I wanted measurements instead, and a projection honest enough to be tested against the tops of 1929, 2000 and 2021."
+image: "https://opengraph.githubassets.com/1/noturbob/ai-bubble-vs-dotcom"
+publishedAt: "2026-10-08"
+tag: "Data"
+---
+
+"Is AI a bubble?" is the question of the year, and most answers are vibes. I wanted to put today's market next to the dot-com boom on the same yardsticks and see what the numbers say.
+
+## The yardsticks
+
+**AI Bubble?** pulls from six public sources: Robert Shiller's market data going back to 1871, Yahoo Finance prices, company filings from SEC EDGAR, Federal Reserve interest rates, FINRA margin debt and World Bank GDP. The pipeline refuses to run unless it reproduces known history, like valuations in 1929 and 1999, or Nvidia's 2024 revenue.
+
+All the analysis is in SQL with DuckDB: window functions for the worst fall after each month, ASOF joins to match prices with share counts, and percentile ranks for a single "bubble gauge".
+
+## What the numbers say
+
+- Stocks are priced higher than in 98.9% of months since 1881. Only 1999–2000 was higher.
+- 47 months after ChatGPT, the Nasdaq is tracking the dot-com run almost month for month.
+- Microsoft, Alphabet, Amazon, Meta and Oracle now spend more on data centres than they earn in profit.
+- But it isn't 2000 yet: rates are lower, the yield curve isn't inverted, and the leaders make real profits.
+
+## Making a prediction, then testing it
+
+I built four "clocks" for when the boom would top out if nothing changes. Their middle is September 2027.
+
+Then I did the part I'm proudest of: I ran the same method in the months before the tops of 1929, 2000 and 2021, using only the data available at the time. It was early twice and late once. In 1999 it said "now" for two whole years before the top. In 2021 it was still pointing months ahead when prices peaked.
+
+That changed how the site presents the date. September 2027 is the middle of a wide range, not a prophecy. The site also has a chapter on what could stop a crash: if profits keep outrunning prices, the boom can deflate slowly instead, as it did in 2022.
+
+[See the AI Bubble project →](/work/ai-bubble-vs-dotcom)

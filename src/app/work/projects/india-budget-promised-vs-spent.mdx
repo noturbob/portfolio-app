@@ -1,0 +1,41 @@
+---
+title: "Promised vs Spent — India's Union Budget"
+publishedAt: "2026-10-08"
+summary: "What India's Union Government promised in twenty years of Budgets, and what it actually spent: every ministry and scheme extracted from 32 official documents, checked to the crore, and told as a scroll story."
+images:
+  - "https://opengraph.githubassets.com/1/noturbob/india-budget-promised-vs-spent"
+team:
+  - name: "Bobby Anthene"
+    role: "Solo Developer"
+    avatar: "/images/avatar2.jpeg"
+    linkedIn: "https://linkedin.com/in/bobby-anthene"
+link: "https://india-budget-promised-vs-spent.vercel.app"
+stack:
+  - name: "Python"
+    icon: "python"
+  - name: "SQL (DuckDB)"
+  - name: "PDF extraction"
+  - name: "Next.js"
+    icon: "nextjs"
+  - name: "TypeScript"
+    icon: "typescript"
+  - name: "GSAP"
+    icon: "gsap"
+  - name: "Tailwind CSS"
+    icon: "tailwind"
+---
+## Overview
+Every February the Finance Minister announces what the government will spend, and two years later the audited accounts show what it actually spent. This project reads both, line by line, for every budget from 2005-06 to 2026-27, and asks how far spending drifts from the plan, where it drifts most, and whether that has changed between governments. The same yardstick is applied to every government.
+## Key Features
+- **Extraction from government PDFs**: 31,389 budget lines parsed from 32 official documents, with the raw files kept unedited alongside their URLs and checksums.
+- **Checks that stop the pipeline**: every statement must satisfy the budget's own accounting identities, and the two kinds of document must agree with each other to the crore.
+- **Analysis in SQL**: every number is computed in DuckDB, one question per file, and each chart has a "Show the SQL" panel.
+- **The bill**: twenty years added up, and a waterfall tracing exactly where the latest year's ₹1.7 lakh crore shortfall went.
+## Technologies Used
+- **Python and pdftotext**: extraction, linking each scheme across years, and the checks.
+- **SQL (DuckDB)**: window functions for rankings and running totals, largest-remainder rounding for the "every ₹100" grid.
+- **Next.js + GSAP**: a scroll story with a pinned gap chart, a Sankey of every ministry, and a printed receipt.
+## Challenges and Learnings
+Government PDFs fight back: a scanned page with no text layer, a budget with an extra column, scheme names that change spelling between years. I learned to write the checks first and let them tell me when the parsing was wrong.
+## Outcome
+Over twenty years the totals almost match (₹417.7 lakh crore promised, ₹423.5 lakh crore spent), but inside the ministries ₹17.1 lakh crore promised since 2016-17 was never spent, and since COVID about 1 in 3 schemes spends less than three quarters of its budget.

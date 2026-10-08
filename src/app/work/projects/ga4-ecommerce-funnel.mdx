@@ -1,0 +1,40 @@
+---
+title: "Browsers × Buyers — GA4 E-commerce Funnel"
+publishedAt: "2026-10-08"
+summary: "Where does the Google Merchandise Store lose its shoppers? Funnel, channel and retention analysis of 4.3 million Google Analytics 4 events in BigQuery SQL, with the tracking problems found along the way."
+images:
+  - "https://opengraph.githubassets.com/1/noturbob/ga4-ecommerce-funnel"
+team:
+  - name: "Bobby Anthene"
+    role: "Solo Developer"
+    avatar: "/images/avatar2.jpeg"
+    linkedIn: "https://linkedin.com/in/bobby-anthene"
+link: "https://ga4-ecommerce-funnel.vercel.app"
+stack:
+  - name: "BigQuery SQL"
+    icon: "googlecloud"
+  - name: "Google Analytics 4"
+  - name: "Python"
+    icon: "python"
+  - name: "Next.js"
+    icon: "nextjs"
+  - name: "TypeScript"
+    icon: "typescript"
+  - name: "Tailwind CSS"
+    icon: "tailwind"
+---
+## Overview
+Google publishes three months of its own online merch store's Google Analytics 4 data in BigQuery. This project asks the questions an analyst on the store's team would be asked: where do shoppers drop out, which traffic brings buyers, do people come back, and what should the store fix first?
+## Key Features
+- **All analysis in BigQuery SQL**: nine queries against GA4's nested export schema, using UNNEST, LOGICAL_OR funnels, GROUPING SETS, weekly cohorts and table-suffix filtering.
+- **A data-quality audit**: seven tracking problems found by querying the data, each documented with how the analysis works around it.
+- **What each leak is worth**: the revenue at stake at every step of the funnel.
+- **Recorded, repeatable runs**: every query's rows, bytes scanned and checksums are logged, and a full run fits in BigQuery's free tier.
+## Technologies Used
+- **BigQuery SQL**: the funnel, channels, retention cohorts, products and the data-quality checks.
+- **Python**: a small runner that executes the queries and records each run.
+- **Next.js + Tailwind CSS**: an editorial story in a botanical wedding-invitation style, with a "Show the SQL" panel under every chart.
+## Challenges and Learnings
+The data lied in interesting ways: "add to cart" wasn't tracked at all until mid-November, checkout steps arrive out of order, and 15% of visitors have more than one "first" traffic source. One of my own early charts made paid search look like the worst channel; it turned out to be a query picking a source at random. Fixing it taught me to check that results stay the same when a query runs twice.
+## Outcome
+78% of visitors never open a product page and 56% of carts are abandoned before checkout. Winning back 1 in 10 abandoned carts would be worth about $24k over ten weeks, and first-day buyers come back three to five times as often as browsers.

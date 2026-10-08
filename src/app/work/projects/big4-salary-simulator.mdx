@@ -1,0 +1,40 @@
+---
+title: "Meet Mohan — Big 4 Salary Simulator"
+publishedAt: "2026-10-08"
+summary: "What does a ₹3.5 lakh Big 4 offer letter really buy? A scroll-through data story of one associate's first thirteen years, simulated 4,000 times on real Indian pay, rent, tax and inflation data."
+images:
+  - "https://opengraph.githubassets.com/1/noturbob/big4-salary-simulator"
+team:
+  - name: "Bobby Anthene"
+    role: "Solo Developer"
+    avatar: "/images/avatar2.jpeg"
+    linkedIn: "https://linkedin.com/in/bobby-anthene"
+link: "https://big4-salary-simulator.vercel.app"
+stack:
+  - name: "Python"
+    icon: "python"
+  - name: "TypeScript"
+    icon: "typescript"
+  - name: "Next.js"
+    icon: "nextjs"
+  - name: "Tailwind CSS"
+    icon: "tailwind"
+  - name: "Monte Carlo simulation"
+  - name: "Vercel"
+    icon: "vercel"
+---
+## Overview
+Mohan is 22 and has just signed his first offer letter: Associate Analyst at a Big 4 firm, ₹3.5 lakh a year. This project follows his money for thirteen years, chapter by chapter: the first payslip, rent in seven cities, the promotion ladder, inflation and tax, lifestyle creep, staying loyal against switching jobs, and what actually helps. It ends with a playground where readers build their own Mohan.
+## Key Features
+- **Monte Carlo engine**: every chart is backed by 4,000 simulated careers per scenario, with promotions, hikes and inflation drawn from real ranges.
+- **Every assumption sourced**: a single CSV lists each parameter (salary bands, rents, tax slabs, EPF) with the URL it came from.
+- **No hand-typed numbers**: every figure in the story is computed from the simulation at build time.
+- **Interactive playground**: change the city, flatmates, habits or inflation and all 4,000 careers rerun in the browser.
+## Technologies Used
+- **Python**: a standard-library pipeline that fetches World Bank CPI data and writes the model inputs.
+- **TypeScript**: the simulation engine, with its own tests.
+- **Next.js + Tailwind CSS**: the scroll story, with full-screen chapters.
+## Challenges and Learnings
+The hardest part was making a simulation tell a story rather than dump numbers. Each chapter had to answer one question with one chart. I also learned how much inflation and bracket creep quietly eat: on paper his salary rises by ₹12.5 lakh, but in today's rupees only ₹5.7 lakh.
+## Outcome
+His first salary doesn't cover his first month in Bengaluru (he's ₹703 short), and switching jobs every three years leaves him about ₹12 lakh richer by 35 than staying loyal.

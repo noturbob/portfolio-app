@@ -1,0 +1,35 @@
+---
+title: "Where 270,000 shoppers went: a funnel in BigQuery"
+subtitle: "Google's merch store data, and the tracking bugs hiding in it"
+summary: "I followed every visitor to Google's own online store through checkout using BigQuery SQL. The most useful findings were about the data itself."
+image: "https://opengraph.githubassets.com/1/noturbob/ga4-ecommerce-funnel"
+publishedAt: "2026-10-08"
+tag: "Data"
+---
+
+Google publishes three months of its own merch store's Google Analytics 4 data in BigQuery: 4.3 million events from 270,154 visitors. It is about as close as you can get to a real company's analytics without working there. I wanted to answer the questions a store's analyst actually gets asked: where do shoppers drop out, which traffic brings buyers, do they come back, and what should we fix first?
+
+## The data fought back
+
+Before trusting any funnel, I queried the data for problems, and found seven:
+
+- **"Add to cart" wasn't tracked at all until mid-November**, then switched on and off for a week. Any funnel covering those weeks undercounts carts, so mine starts on 25 November.
+- **Checkout steps arrive out of order.** Shipping info is often logged before checkout starts, so the two are really one step.
+- **Buyers add to cart in one visit and buy in another**, so funnels have to follow visitors, not single visits.
+- **15% of visitors have more than one "first" traffic source**, which real tracking would never produce.
+
+That last one caught me out. An early version of my channel chart showed paid search as the worst source. It turned out the query was picking one of those conflicting sources at random, so the answer changed every run. Fixed properly, the channels barely differ. Now I check that a result stays the same when a query runs twice.
+
+## What it found
+
+- 78% of visitors never open a product page.
+- 56% of carts are abandoned before checkout.
+- Winning back 1 in 10 abandoned carts would be worth about $24k over ten weeks.
+- Desktop and mobile convert the same, but holiday visitors were more than twice as likely to buy as January ones.
+- People who buy on their first day come back three to five times as often as people who only browse.
+
+## How it's built
+
+Nine BigQuery SQL files, one question each, run by a small Python script that logs every query's rows, bytes scanned and checksums. A full run fits easily in BigQuery's free tier. The story site shows the SQL under every chart.
+
+[See the Browsers × Buyers project →](/work/ga4-ecommerce-funnel)

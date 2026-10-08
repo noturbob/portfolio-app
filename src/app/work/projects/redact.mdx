@@ -1,0 +1,36 @@
+---
+title: "Redact.js — A Declarative Node.js Framework"
+publishedAt: "2025-10-05"
+summary: "A lightweight micro-framework for Node.js REST APIs: routes as a single object, handlers that just return their response, built-in WebSockets, and automatic JSON parsing and safety limits."
+images:
+  - "https://opengraph.githubassets.com/1/noturbob/Redact"
+team:
+  - name: "Bobby Anthene"
+    role: "Solo Developer"
+    avatar: "/images/avatar2.jpeg"
+    linkedIn: "https://linkedin.com/in/bobby-anthene"
+link: "https://redact.bobby-anthene.me"
+stack:
+  - name: "JavaScript"
+    icon: "javascript"
+  - name: "Node.js"
+    icon: "nodejs"
+  - name: "WebSockets"
+  - name: "npm"
+  - name: "GitHub Actions"
+    icon: "githubactions"
+---
+## Overview
+Redact.js is built on a simple premise: web servers should be simple function calls, not complex state managers. It replaces the imperative req, res, next style of Express with a declarative one: you define your API as a structured object, and each handler simply returns its response.
+## Key Features
+- **Declarative routing**: the whole API is one nested object tree, readable at a glance.
+- **"Just return" logic**: return an object or array for JSON, or a string for text; no response object needed.
+- **Built-in WebSockets**: real-time support on the same port with app.socket().
+- **Dynamic routes and safe defaults**: parameters like /users/:id, automatic JSON and query parsing, and a 1 MB body limit against oversized requests.
+## Technologies Used
+- **Node.js**: the framework itself, published to npm as @noturbob/redact.
+- **GitHub Actions**: the CI/CD pipeline.
+## Challenges and Learnings
+Designing an API for other developers meant deciding what not to expose. A key decision was error handling: async handlers that throw are caught and handled safely instead of crashing the server.
+## Outcome
+A beginner-friendly framework for clean REST APIs, published on npm with its own landing page.

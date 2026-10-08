@@ -1,0 +1,34 @@
+---
+title: "Reading twenty years of India's budget, line by line"
+subtitle: "What the government promised, what it spent, and where the record goes thin"
+summary: "I extracted every ministry and scheme from 32 budget documents to see how far spending drifts from what is announced. The answer wasn't the one I expected."
+image: "https://opengraph.githubassets.com/1/noturbob/india-budget-promised-vs-spent"
+publishedAt: "2026-10-08"
+tag: "Data"
+---
+
+Every February the Finance Minister stands up and announces what the government will spend. Two years later the audited accounts show what it actually spent. Both are public. Almost nobody reads them side by side, because that means a few thousand pages of PDFs.
+
+So I did. **Promised vs Spent** covers every budget from 2005-06 to 2026-27, and applies the same yardstick to every government.
+
+## Getting numbers out of PDFs
+
+The pipeline pulls 31,389 budget lines out of 32 official documents. Government PDFs do not make this easy: one statement is a scanned image with no text, one year's budget prints an extra column, and scheme names change spelling between years. One page had no text layer at all, so I transcribed it by hand and documented how I checked it.
+
+What made it trustworthy was writing the checks first. Every statement has to satisfy the budget's own accounting identities, every ministry has to add up to its printed total, and the two kinds of document have to agree with each other to the crore. If any check fails, no data gets written.
+
+## Then SQL
+
+Once the documents are linked year to year, every number is computed in SQL with DuckDB, one question per file. Each chart on the site has a "Show the SQL" panel with the exact query behind it.
+
+## What I found
+
+- Over twenty years the totals almost match: ₹417.7 lakh crore promised, ₹423.5 lakh crore spent.
+- Inside the ministries it is a different story. Since 2016-17, ₹17.1 lakh crore promised to ministries was never spent, while ₹22.6 lakh crore was spent beyond their budgets.
+- Underspending has become more common. Before 2020, about 1 in 5 schemes spent less than three quarters of its budget. Since COVID it has been about 1 in 3.
+
+## The answer I didn't expect
+
+I started this half expecting to find money that had gone missing. It hadn't. A budget line is permission to spend, not cash sitting in an account: when a scheme underspends, the money is simply never paid out, and the government borrows less. The real gaps are elsewhere, in whether the money that *was* spent got delivered, and in funds and bills that sit outside the budget altogether. The site ends on exactly that.
+
+[See the Promised vs Spent project →](/work/india-budget-promised-vs-spent)

@@ -1,0 +1,38 @@
+---
+title: "Themely — Wallpaper-Driven Theme Switcher"
+publishedAt: "2026-09-25"
+summary: "One keybind re-themes a whole Linux desktop from its wallpaper: niri, kitty, GTK and KDE apps, Firefox, Discord, Spotify and the shell prompt, mostly live, behind a circular reveal animation."
+images:
+  - "https://opengraph.githubassets.com/1/noturbob/themely"
+team:
+  - name: "Bobby Anthene"
+    role: "Solo Developer"
+    avatar: "/images/avatar2.jpeg"
+    linkedIn: "https://linkedin.com/in/bobby-anthene"
+link: "https://noturbob.github.io/themely/"
+stack:
+  - name: "Python"
+    icon: "python"
+  - name: "Quickshell"
+  - name: "ImageMagick"
+  - name: "Wayland"
+    icon: "wayland"
+  - name: "Arch Linux"
+    icon: "archlinux"
+  - name: "Linux"
+    icon: "linux"
+---
+## Overview
+Themely is a theme switcher for the niri Wayland compositor. Press Mod+Shift+T, pick a wallpaper card, and the whole desktop recolors behind a circular reveal that grows out of the card you clicked. The accent color comes from the wallpaper automatically, and a small dashboard creates, edits and deletes themes.
+## Key Features
+- **Colors from the wallpaper**: the engine shrinks the image to 8 colors and picks the most vivid one that isn't tiny, grey, black or white; every other color, including the 16 terminal colors, is derived from that accent.
+- **The whole desktop follows**: niri borders, kitty, GTK and KDE apps, Firefox and Zen, Discord, Spotify, btop and the shell prompt, most of them live without restarting.
+- **Circular reveal**: the screen is frozen, the new theme is applied underneath, and the new desktop shows through a growing circle.
+- **Safe edits**: in hand-written configs it only rewrites the lines between two marker comments, writes atomically, follows symlinks and keeps a one-time backup.
+## Technologies Used
+- **Python**: the engine and CLI, using only the standard library plus ImageMagick; it owns all theme data and every config write.
+- **Quickshell**: the switcher overlay, the reveal animation and the dashboard.
+## Challenges and Learnings
+Every app stores its colors differently and reloads differently, so the real work was teaching one engine to write each format safely without touching anything the user wrote by hand.
+## Outcome
+A single keybind re-themes the entire desktop from a wallpaper, with dotfiles left intact.
