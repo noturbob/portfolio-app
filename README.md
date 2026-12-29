@@ -1,6 +1,6 @@
 # Bobby Anthene — Portfolio
 
-Personal portfolio of Bobby Anthene: projects, blog posts and press coverage. Live at [bobby-anthene.me](https://www.bobby-anthene.me).
+Personal portfolio of Bobby Anthene: projects, blog posts and press coverage. Live at [bobbyanthene.app](https://bobbyanthene.app).
 
 Built with Next.js and [Once UI](https://once-ui.com), based on the [Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) template.
 

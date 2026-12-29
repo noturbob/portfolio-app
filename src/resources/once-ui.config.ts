@@ -14,7 +14,7 @@ import {
 import { home, person, social } from "./content";
 
 // Used for SEO in meta tags, schema and the sitemap
-const baseURL: string = "https://www.bobby-anthene.me";
+const baseURL: string = "https://bobbyanthene.app";
 
 const routes: RoutesConfig = {
   "/": true,
